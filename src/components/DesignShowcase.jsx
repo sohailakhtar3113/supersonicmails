@@ -123,7 +123,11 @@ function DesignRow({ items, dur, onOpen }) {
   );
 }
 
-export default function DesignShowcase() {
+export default function DesignShowcase({
+  eyebrow = "Our design work",
+  title = null,
+  ctaLabel = "Get Designs Like These",
+} = {}) {
   const [active, setActive] = useState(null);
   const open = useCallback((src) => setActive(src), []);
   const close = useCallback(() => setActive(null), []);
@@ -141,15 +145,19 @@ export default function DesignShowcase() {
 
       <Reveal className="container-page relative z-10 mb-7 text-center md:mb-16">
         <p className="font-display text-[12px] font-semibold uppercase tracking-[0.22em] text-[#7FA0FF]">
-          Our design work
+          {eyebrow}
         </p>
         <h2
           className="mx-auto mt-3 max-w-[880px] text-[22px] font-semibold leading-[1.25] text-white sm:text-[32px] md:text-[44px]"
           style={{ fontFamily: "'Clash Display', Georgia, serif" }}
         >
-          Designs That&rsquo;ve Been Printing An Extra{" "}
-          <span className="serif-i text-[#9fb4ff]">7 Figs/Year</span>
-          <span className="hidden sm:inline"> For Our Partner Brands</span>
+          {title ?? (
+            <>
+              Designs That&rsquo;ve Been Printing An Extra{" "}
+              <span className="serif-i text-[#9fb4ff]">7 Figs/Year</span>
+              <span className="hidden sm:inline"> For Our Partner Brands</span>
+            </>
+          )}
         </h2>
       </Reveal>
 
@@ -163,7 +171,7 @@ export default function DesignShowcase() {
       </div>
 
       <Reveal className="container-page relative z-10 mt-8 flex justify-center md:mt-14">
-        <ApplyButton label="Get Designs Like These" />
+        <ApplyButton label={ctaLabel} />
       </Reveal>
 
       <AnimatePresence>

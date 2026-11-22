@@ -10,7 +10,7 @@ import Meteors from "./Meteors";
  * `invert` forces a mark to pure white; the Himalayan badge keeps its
  * own artwork (it ships on a white disc, so we leave it untouched).
  */
-const ROW_ONE = [
+export const ROW_ONE = [
   { slug: "xaman", name: "Xaman", h: 28, invert: true },
   { slug: "nutrify", name: "Nutrify", h: 38, invert: true },
   { slug: "vexaminer", name: "vexaMiner", h: 30, invert: true },
@@ -20,7 +20,7 @@ const ROW_ONE = [
   { slug: "delicious", name: "Delicious", h: 32, invert: true },
 ];
 
-const ROW_TWO = [
+export const ROW_TWO = [
   { slug: "himalayan-co", name: "The Himalayan Co.", h: 60, invert: false },
   { slug: "cesira", name: "Cesira", h: 28, invert: true },
   { slug: "high-rider", name: "High Rider", h: 64, invert: true },
@@ -49,7 +49,7 @@ function LogoItem({ logo }) {
   );
 }
 
-function LogoRow({ logos, direction = "left", duration = "42s" }) {
+export function LogoRow({ logos, direction = "left", duration = "42s" }) {
   // Track is rendered twice; CSS translates by -50% for a seamless loop.
   const loop = [...logos, ...logos];
   return (

@@ -91,7 +91,12 @@ function CaseCard({ item, index }) {
   );
 }
 
-export default function CaseStudies() {
+export default function CaseStudies({
+  badge = "Case Studies",
+  title = "The Results Speak For Themselves",
+  subtitle = null,
+  ctaLabel = "Get Results Like These",
+} = {}) {
   return (
     <section id="case-studies" className="container-page relative scroll-mt-28 pt-6 pb-14 md:pt-12 md:pb-20">
       {/* Ambient glow */}
@@ -107,13 +112,18 @@ export default function CaseStudies() {
           left the badge almost touching the section before it — eased to
           -24px below md. */}
       <Reveal className="relative z-10 -mt-6 mb-8 flex flex-col items-center text-center md:-mt-14 md:mb-12">
-        <Badge className="mb-6">Case Studies</Badge>
+        <Badge className="mb-6">{badge}</Badge>
         <h2
           className="text-[22px] font-semibold leading-[1.2] text-white sm:text-[32px] md:text-[46px]"
           style={{ fontFamily: "'Clash Display', Georgia, serif" }}
         >
-          The Results Speak For Themselves
+          {title}
         </h2>
+        {subtitle && (
+          <p className="font-body mt-4 max-w-[640px] text-[16px] leading-relaxed text-[#A7ADBE] md:text-[17px]">
+            {subtitle}
+          </p>
+        )}
       </Reveal>
 
       <motion.div
@@ -129,7 +139,7 @@ export default function CaseStudies() {
       </motion.div>
 
       <Reveal className="relative z-10 mt-12 flex justify-center md:mt-14">
-        <ApplyButton label="Get Results Like These" />
+        <ApplyButton label={ctaLabel} />
       </Reveal>
     </section>
   );

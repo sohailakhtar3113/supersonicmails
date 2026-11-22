@@ -203,7 +203,17 @@ function Cell({ item, start }) {
   );
 }
 
-export default function StatsPartners() {
+export default function StatsPartners({
+  eyebrow = "The numbers",
+  title = (
+    <>
+      Engineered For <span className="serif-i">8-Figure Brands</span>
+    </>
+  ),
+  subtitle = "We’ll turn your email list into your highest-margin sales channel or you don’t pay.",
+  centered = false,
+  pull = true,
+} = {}) {
   const reduce = useReducedMotion();
   const headRef = useRef(null);
   const headInView = useInView(headRef, { once: true, amount: 0.3 });
@@ -224,17 +234,17 @@ export default function StatsPartners() {
           section carries py-24. On phones the section has just pt-8, so the
           same pull wiped the gap out completely and the heading collided with
           the CTA above it — hence md: only. */}
-      <div className="relative z-10 md:-mt-20">
+      <div className={`relative z-10 ${pull ? "md:-mt-20" : ""}`}>
         {/* Heading */}
         <motion.div
           ref={headRef}
           initial={reduce ? false : { opacity: 0, y: 20 }}
           animate={headInView ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-7 max-w-2xl md:mb-14"
+          className={`mb-7 md:mb-14 ${centered ? "mx-auto max-w-4xl text-center" : "max-w-2xl"}`}
         >
           <span className="font-body text-[12px] font-semibold uppercase tracking-[0.22em] text-[#8FA9FF]">
-            The numbers
+            {eyebrow}
           </span>
           <h2
             className="font-display mt-3 text-white"
@@ -244,12 +254,13 @@ export default function StatsPartners() {
               letterSpacing: "-0.02em",
             }}
           >
-            Engineered For <span className="serif-i">8-Figure Brands</span>
+            {title}
           </h2>
-          <p className="font-body mt-4 max-w-xl text-[17px] leading-relaxed text-[#A7ADBE]">
-            We&rsquo;ll turn your email list into your highest-margin sales
-            channel or you don&rsquo;t pay.
-          </p>
+          {subtitle && (
+            <p className={`font-body mt-4 max-w-xl text-[17px] leading-relaxed text-[#A7ADBE] ${centered ? "mx-auto" : ""}`}>
+              {subtitle}
+            </p>
+          )}
         </motion.div>
 
         {/* Quadrant. gap-px over a tinted container draws the hairlines. */}

@@ -105,7 +105,11 @@ function ReviewFrame({ src, alt, author }) {
  * TrustRow directly below this section — rendering both puts the same avatars
  * on screen twice within a scroll or two.
  */
-export default function TrustReviews({ showTrustRow = true }) {
+export default function TrustReviews({
+  showTrustRow = true,
+  title = <>Don&rsquo;t Just Take Our Word For It</>,
+  blurb = "Unprompted, five-star reviews from the founders we work with, pulled straight from our Trustpilot profile.",
+} = {}) {
   return (
     <section
       id="reviews"
@@ -125,16 +129,17 @@ export default function TrustReviews({ showTrustRow = true }) {
           <p className="font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7FA0FF]">
             Verified on Trustpilot
           </p>
-          <h2
+          {title && (<h2
             className="mt-2.5 font-serif text-2xl font-semibold leading-tight text-white sm:text-[28px] md:text-[32px]"
             style={{ fontFamily: "'Clash Display', Georgia, serif" }}
           >
-            Don&rsquo;t Just Take Our Word For It
-          </h2>
-          <p className="mt-3 font-rethink text-[14px] leading-relaxed text-[#A7ADBE] md:text-[15px]">
-            Unprompted, five-star reviews from the founders we work with, pulled
-            straight from our Trustpilot profile.
-          </p>
+            {title}
+          </h2>)}
+          {blurb && (
+            <p className="mt-3 font-rethink text-[14px] leading-relaxed text-[#A7ADBE] md:text-[15px]">
+              {blurb}
+            </p>
+          )}
 
           {/* Aggregate rating bar — compact */}
           {/* <div className="mt-6 inline-flex flex-col items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 backdrop-blur-md sm:flex-row sm:gap-4">

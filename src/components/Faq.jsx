@@ -87,7 +87,7 @@ function Item({ q, a, value }) {
   );
 }
 
-export default function Faq() {
+export default function Faq({ items = FAQ, title = "Frequently Asked Questions" } = {}) {
   return (
     <section className="container-page relative py-16 md:py-24">
       <style href="faq-accordion" precedence="high">
@@ -107,7 +107,7 @@ export default function Faq() {
           className="mt-3 text-[22px] font-semibold leading-[1.25] text-white sm:text-[32px] md:text-[44px]"
           style={{ fontFamily: "'Clash Display', Georgia, serif" }}
         >
-          Frequently Asked Questions
+          {title}
         </h2>
       </Reveal>
 
@@ -120,7 +120,7 @@ export default function Faq() {
           viewport={{ once: true, amount: 0.08 }}
           className="relative z-10 mx-auto flex max-w-[860px] flex-col gap-3.5"
         >
-          {FAQ.map((f, i) => (
+          {items.map((f, i) => (
             <Item key={f.q} q={f.q} a={f.a} value={`faq-${i}`} />
           ))}
         </motion.div>

@@ -100,7 +100,11 @@ function ShortCard({ id, label }) {
  * on their own single ask — leaving this button in would put two CTAs a few
  * hundred pixels apart.
  */
-export default function ShortsShowcase({ showCta = true }) {
+export default function ShortsShowcase({
+  showCta = true,
+  eyebrow = "Real brand owners",
+  title = "Hear From Our Fastest Scaling Brand Owners",
+} = {}) {
   return (
     <section className="relative w-full overflow-hidden bg-[#06070B] pt-6 pb-14 md:pt-12 md:pb-24">
       {/* Ambient radial glow */}
@@ -115,13 +119,13 @@ export default function ShortsShowcase({ showCta = true }) {
       <div className="container-page relative z-10">
         <Reveal className="mx-auto max-w-[680px] text-center">
           <p className="font-display text-[13px] font-semibold uppercase tracking-[0.22em] text-[#7FA0FF]">
-            Real brand owners
+            {eyebrow}
           </p>
           <h2
             className="mt-3 font-serif text-[22px] font-semibold leading-tight text-white sm:text-3xl md:text-[44px]"
             style={{ fontFamily: "'Clash Display', Georgia, serif" }}
           >
-            Hear From Our Fastest Scaling Brand Owners
+            {title}
           </h2>
         </Reveal>
 
