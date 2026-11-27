@@ -378,6 +378,8 @@
     }
 
     emit(type, detail) {
+      // GA4 events: card_flip_open, card_flip_flip, card_flip_claim, card_flip_signup, card_flip_close
+      if (typeof window.gtag === 'function') window.gtag('event', 'card_flip_' + type, detail && detail.gift ? { gift: detail.gift } : {});
       this.dispatchEvent(new CustomEvent('card-flip-' + type, { bubbles: true, composed: true, detail: detail || {} }));
     }
 

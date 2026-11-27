@@ -1,6 +1,8 @@
 import Script from "next/script";
 import "./globals.css";
 
+const GA_ID = "G-7P5TEYV9XL";
+
 export const metadata = {
   // Without this, relative Open Graph image paths on the case-study routes
   // resolve against http://localhost:3000 and break when shared.
@@ -23,6 +25,11 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         {children}
+        {/* Google Analytics 4 (account "Supersonic Mails", stream "Supersonic Mails Website") */}
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+        <Script id="ga4" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
+        </Script>
         {/* "Pick 2 Cards" gift popup (opens after 5s on every page). Settings live in public/card-flip.js */}
         <Script src="/card-flip.js" strategy="afterInteractive" />
       </body>
