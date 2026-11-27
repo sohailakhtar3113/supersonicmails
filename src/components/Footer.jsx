@@ -7,6 +7,7 @@ import { Reveal } from "./motion";
 import { ApplyButton, TrustRow } from "./ui";
 
 import LogoBrand from "./LogoBrand";
+import SubscribeForm from "./SubscribeForm";
 
 /**
  * Rooted at "/" rather than bare "#reviews" because the footer also renders on
@@ -44,6 +45,9 @@ export default function Footer() {
             </div>
             <div className="mt-6">
               <TrustRow />
+            </div>
+            <div className="mt-10">
+              <SubscribeForm />
             </div>
           </div>
           <div className="flex flex-col items-start justify-between gap-10 md:items-end">

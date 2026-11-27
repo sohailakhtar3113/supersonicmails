@@ -1,3 +1,4 @@
+import Script from "next/script";
 import "./globals.css";
 
 export const metadata = {
@@ -20,7 +21,11 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* "Pick 2 Cards" gift popup (opens after 5s on every page). Settings live in public/card-flip.js */}
+        <Script src="/card-flip.js" strategy="afterInteractive" />
+      </body>
     </html>
   );
 }
